@@ -5,7 +5,7 @@ Maintained by **Yingbo Sun (orcarider7)**. The catalogue links public research n
 ## Consolidated studies
 
 - [When do alternating Riesz chains collapse?](https://github.com/orcarider7/alternating-riesz-chains) — The charge ratio controls which cell size collapses first. For alternating charges $+6,-1$ and inverse-square interactions, 78 is the first collapsing even period. The manuscript connects that certificate to the general sequence of critical charge ratios. [Original model](https://doi.org/10.1007/s10955-020-02603-2)
-- [Reversible encodings for restricted Arndt compositions](https://github.com/orcarider7/arndt-compositions-tiling-proof) — [Seven-part palindrome formula and weight-16 correction](https://github.com/orcarider7/arndt-compositions-tiling-proof/blob/main/palindromes.md), with reversible tiling, walk and partition encodings and their sources. [Nadji et al. (2025)](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.html) · [Q3, Discrete Mathematics and Combinatorics, 2025 SJR](https://www.scimagojr.com/journalsearch.php?q=23914&tip=sid)
+- [Reversible encodings for restricted Arndt compositions](https://github.com/orcarider7/arndt-compositions-tiling-proof) — Proves a [weight-grading obstruction for Problem 16](https://github.com/orcarider7/arndt-compositions-tiling-proof/blob/main/problem-16.md) and gives the [seven-part palindrome formula and weight-16 correction](https://github.com/orcarider7/arndt-compositions-tiling-proof/blob/main/palindromes.md). [Nadji et al. (2025)](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.html) · [Q3, Discrete Mathematics and Combinatorics, 2025 SJR](https://www.scimagojr.com/journalsearch.php?q=23914&tip=sid)
 
 ## Study catalogue
 
