@@ -1,5 +1,18 @@
 # December 2026 technical review
 
+## Six-site stability, 13 December 2026
+
+The [revised Riesz preprint, §§6.1–6.2](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.4.0/finite-period-collapse.pdf#page=9) adds two claims. Six is the smallest even cell population allowing collapse with a strictly locally minimizing equally spaced state, modulo translations. At the six-site Hessian threshold a nonzero third derivative makes equal spacing a saddle. The [earlier draft](https://github.com/orcarider7/alternating-riesz-chains/blob/75d98bf/finite-period-collapse.tex) already contained the underlying block and Hessian tests.
+
+- **Astra** checked the five-site witness and the exclusions at smaller periods, then tested full coordinate Hessians at two, four, six and eight sites. At the critical ratio the six-site Hessian had three numerical zero modes including translation. Small displacements of opposite signs along the proposed direction gave opposite energy changes.
+- **Gemini** (Google, automatic model selection) reviewed an anonymized mathematical summary, taking the earlier block and Hessian criteria as inputs. It checked the pair normalization, cubic calculation and sign estimate. It recommended stating monotonicity and the intersection of the two strict inequalities explicitly. It did not review the entire manuscript or run the code.
+- **Terra** ran the exact checker, compared the packaged copy and checked both cyclic cubic sums on 30 rational test cases. It also checked monotonicity of the Hessian bound for even periods from 4 to 100 and flagged the old repository snapshot, which lacked the new script.
+- **Sol** recomputed the Hessian normalization and cubic sums directly from the 15 unordered pairs and checked the two sides numerically. For displacements of magnitude $10^{-9}$ the energy differences divided by the absolute displacement cubed were approximately $+24.452899832$ and $-24.452899754$. Sol flagged a notation conflict and traced the potential to deformed Calogero–Moser–Sutherland operators.
+
+The revision states the smallest-period quantifier explicitly, explains why the coexistence interval is open, and reserves $\mu_2$ for the six-site collapse ratio and $m_{\rm H}$ for its local threshold. The [pinned checker](https://github.com/orcarider7/alternating-riesz-chains/blob/a9385bce92ffab0798ab836f1983ef2ab28d41fa/check_six_site_endpoint.py) certifies the derivative signs in exact arithmetic. The [literature comparison](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.4.0/PRIOR-ART.md#six-site-comparison-13-december-2026) credits the earlier potential and Gaussian stability examples.
+
+These are AI-assisted technical checks of the six-site arguments. They do not establish literature priority or constitute journal peer review. The cubic calculation addresses the six-site threshold only.
+
 ## Second round, 13 December 2026
 
 The second round changed the mathematical claims in three studies. The original numerical inputs stayed fixed. This record distinguishes derivations, objections and executable checks. None of these model reviews establishes historical priority or constitutes journal peer review.
