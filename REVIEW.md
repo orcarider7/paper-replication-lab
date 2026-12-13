@@ -1,4 +1,33 @@
-# December 2026 editorial revisions
+# December 2026 technical review
+
+## Second round, 13 December 2026
+
+The second round changed the mathematical claims in three studies. The original numerical inputs stayed fixed. This record distinguishes derivations, objections and executable checks. None of these model reviews establishes historical priority or constitutes journal peer review.
+
+### What changed
+
+- **[Riesz chains](https://github.com/orcarider7/alternating-riesz-chains/blob/main/finite-period-collapse.pdf#page=5).** The earlier proof established a finite infimum at the threshold. The new §4.4 proves attainment. For six or more sites, the only collision with potentially bounded energy leaves one light particle outside a heavy-ended cluster. Opening a zero-energy block about its charge centroid lowers the energy below the best collision limit. Four sites require the separate midpoint argument.
+- **[Tree diameter](https://github.com/orcarider7/tree-curvature-and-diameter#how-large-can-the-gap-be).** The earlier construction gave an unbounded gap. A leaf-count bound after pruning and two trees with a common degree-pair table now give the first two asymptotic terms of the maximum gap. The coefficient of the square-root term is four. The smaller-order remainder is still undetermined.
+- **[L-tetrominoes](https://github.com/orcarider7/l-tetromino-chirality#counting-by-the-first-clear-seam).** Counting first blocks of widths 8, 16 and 24 improves the geometric factor in the upper bound from 1/109 to 1/250 after the first block. The right boundary guarantees a unique first cut. The proof uses a lower bound from the first three nonnegative terms of the full convolution.
+- **Other clarifications.** The [Arndt note](https://github.com/orcarider7/arndt-compositions-tiling-proof/blob/main/problem-16.md) separates two adjacent partition identities from the question's printed walk sequences. The [voting note](https://github.com/orcarider7/distributed-voting-group-sizes) spells out the information and independence assumptions. The [bracelet example](https://github.com/orcarider7/finite-bracelet-sandpiles) shows why an exponentially small joint error can coexist with a deterministic conditional residue.
+
+### What the models checked
+
+**Sol** developed the critical-period argument and checked the arithmetic of the Fourier and charge certificates. It also examined the bracelet local limit and rare event, the tree bounds, the Arndt substitutions and the two tiling inductions.
+
+**Astra** proposed the first-clear-seam bound, the two partition maps and an initial family of trees with a gap asymptotic to the order. It checked the subsequent two-term estimate, signed-moment inequality, endpoint argument, voting assumptions and bracelet example. The stronger tree proof uses the degree-two neighbors of leaves to control both trees.
+
+**Terra** challenged positivity of the signed second moment and the inference from three block counts. For a strictly alternating heavy-ended block, assigning each negative-coordinate light to its left neighbor and each remaining light to its right neighbor is injective and strictly increases absolute distance. The tiling argument now exhibits the first-cut partition explicitly. Terra checked both resolutions, the final tree and tiling implementations, and the data checks below.
+
+**Gemini** reviewed supplied arguments and constraints in automatic mode. It questioned pair normalization, cluster estimates, the pruning step and the direction of the truncated convolution. The recheck used ordered pairs including nonzero self-images, concavity at a fixed shape, the distinct outward neighbors, and the original length-one terminal edges. Its proposed objections to the pairing, tree estimate and convolution did not persist under these definitions. It recommended negative tests. It did not inspect the full source trees or execute code.
+
+### Reproduction checks
+
+The verification run covered all fourteen standalone studies and the separate retrieval pilot. It included the official IMO table, the 16 pinned telecom inputs, the ESOL archive, the MedHELM score table, the penguin data, and the frozen MiniLM run compared with the archived JSON. The independent bracelet program also ran. Tree construction checks cover every order from 16 to 512 and four larger examples. Tests of the six-site expansion supplement the analytic proof.
+
+Seven scripts now check reported outcomes directly. In local negative tests, changing one expected result in an in-memory copy of each script triggered the corresponding error. The probes covered the penguin median, the fixed-SVR range, an IMO rank row, a MedHELM head-to-head count, the MMTEB crossover, a telecom omission count and BM25 hits. The data files were unchanged. These tests detect drift in the selected calculations. They cannot establish whether the original study design supports a broader inference.
+
+## First round
 
 The revision clarifies the research question, closest prior work and contribution of the 14 standalone studies and the keyword retrieval pilot. The mathematical statements and frozen numerical inputs were preserved. The Riesz and bracelet preprint PDFs were compiled from the revised sources. The [catalogue](README.md) links the current notes and their verification commands.
 

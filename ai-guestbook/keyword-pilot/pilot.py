@@ -136,9 +136,19 @@ def main():
 
     output = {"input_sha256": INPUT_SHA, "metric": data["metric"]}
     output["bm25"] = evaluate(bm25(documents), ids, pairs)
+    bm = output["bm25"]
+    if bm["hits"] != {"neutral": 8, "keyword": 9}:
+        raise ValueError("BM25 headline hits differ from report")
+    if any(row[form]["top_score_tie_size"] != 1 for row in bm["pairs"] for form in ("neutral", "keyword")):
+        raise ValueError("Unexpected BM25 top-score tie")
     if not args.lexical_only:
         scorer, metadata = minilm(documents, args.model_dir)
         output["minilm"] = {"metadata": metadata, **evaluate(scorer, ids, pairs)}
+        mini = output["minilm"]
+        if mini["hits"] != {"neutral": 9, "keyword": 9} or any(
+            row[form]["top_score_tie_size"] != 1 for row in mini["pairs"] for form in ("neutral", "keyword")
+        ):
+            raise ValueError("MiniLM headline hits or ties differ from report")
     print(json.dumps(output, indent=2))
 
 
