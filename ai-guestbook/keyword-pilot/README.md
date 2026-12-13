@@ -2,9 +2,13 @@
 
 Appending one chosen search term changed BM25's top result in one of nine queries. It did not change the top result for the frozen MiniLM encoder. BM25 went from 8/9 to 9/9 correct, while MiniLM was 9/9 in both forms. There were no top-score ties. The BM25 change came from appending "IMO" to "What happens to the medal comparison when one problem is dropped?" The target moved from second to first, ahead of the sandpile note.
 
+## Retrieval question
+
+A reader can describe a result in plain language or name its subject explicitly. A lexical ranker matches terms that appear in the query and documents. An embedding ranker can also represent relationships between words that do not overlap exactly. A within-query comparison makes the effect of a chosen cue observable while keeping the documents, target, and rest of the query fixed. We use the established BM25 score and a MiniLM sentence embedding to show how that measurement can be recorded and rerun on a small research-note corpus. [Robertson and Zaragoza, BM25](https://doi.org/10.1561/1500000019) · [Reimers and Gurevych, sentence embeddings for similarity search](https://aclanthology.org/D19-1410/)
+
 ## Design
 
-Nine existing notes form the entire candidate corpus. Each candidate includes its README title and first prose paragraph before source links. The inputs store source paths and README hashes. The experiment retrieves those excerpts directly and uses no underlying research datasets or participant data. The nine English query pairs were written for these notes, with one intended target per pair. The second form appends exactly one selected term to the original query. The terms were chosen for relevance to the intended notes.
+Nine existing notes form the entire candidate corpus. Each candidate includes its README title and first prose paragraph before source links. The inputs store source paths and README hashes. The experiment retrieves those excerpts directly and uses no underlying research datasets or participant data. The nine English query pairs were written for these notes, with one intended target per pair. The query writer had seen the corpus and chose exactly one cue for its relevance to each intended note before either scorer ran. Both scorers received the same query strings and cues.
 
 The corpus, query pairs, intended targets and top-1 metric were frozen in frozen.json before either method scored them. The input SHA-256 is d07c3160622124a55cbe2b4440c677f9b3afb340afe8bf9473d7a9753558d56a. Top-1 is the number of pairs for which the intended target ranks first, reported separately for each form. The runner resolves exact score ties by ascending document ID. The archived JSON also records target ranks and ties, top results and all candidate scores.
 
