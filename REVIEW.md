@@ -1,5 +1,18 @@
 # December 2026 technical review
 
+## Long-period limit, 14 December 2026
+
+The [Riesz preprint, §7](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.6.0/finite-period-collapse.pdf#page=14) identifies the leading coefficient of the collapse threshold as a variational infimum on the line. For $N=2k+2$, the limit of $N(\mu_k+1/\mu_k-6)$ lies between $12$ and $24\sqrt3/\pi$. Dividing by 16 gives bounds on the limiting ratio of the first collapse and negative-variation periods. The proof also gives subsequential convergence of translated critical densities. This is an AI-assisted mathematical preprint without journal peer review.
+
+- **Astra** (Codex) developed the triangular-wave estimate that raises the lower bound to 12, checked the two limiting inequalities and reviewed the argument excluding loss or splitting of mass. The text now makes the unit-mass assumption explicit before using the Fourier bound.
+- **Sol** (Codex) derived a lower-limit argument with a different smoothing kernel and checked the open-chain squares, the pole at the omitted quantile, the parity sums and the final Poisson-kernel proof. The residual-mass estimate is written without division by a possibly zero mass.
+- **Terra** (Codex) tested the square identity numerically, then verified the algebra in the written proof, including both exterior half-lines. The review also checked the fifth-power estimate, smoothing, the improved lower bound, the Gaussian trial and the compactness step.
+- **Gemini** (Auto) examined the supplied derivation and a follow-up on compactness. It questioned the diagonal convention, the grid size, the integral of the regularized kernel and the need for tightness. The follow-up clarified that the diagonal is already in the exponential form, that the auxiliary light index contributes zero and that an anchored nonzero weak limit precedes exclusion of splitting. The kernel calculation uses a mixed derivative with zero row and column means. This review concerned the supplied mathematics only. Gemini did not run code or inspect the final manuscript.
+
+The [new verifier](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.6.0/check_long_period.py) passed 48 exact rational checks and the $9/16$ tent integral. A separate floating-point diagnostic sums over every pair at six grid sizes. For a fixed equal mixture of standard Gaussian and Cauchy densities, the scaled charge root decreases from 15.488177 at $N=32$ to 14.426712 at $N=1024$, compared with 14.395887 from that trial density. The mixture is not an optimizer. The all-block lower bound and matching variational upper limit use analysis, independently of this diagnostic.
+
+The [literature comparison](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.6.0/PRIOR-ART.md#long-period-limit-14-december-2026) distinguishes the known one-species singularity subtraction from the alternating-chain limit. Priority, uniqueness and a closed form for the optimal coefficient remain unsettled.
+
 ## All even periods, 14 December 2026
 
 The [Riesz preprint, §§6.3–6.4](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.5.0/finite-period-collapse.pdf#page=10) extends the earlier six-site calculation. For each even period $N\ge6$, there is an open interval of ratios with collapse and strict local minimality at equal spacing modulo translations. At the upper endpoint equal spacing is a saddle. The mechanisms and the scopes of the AI checks are recorded below. These checks include contributions to the proofs and do not constitute journal peer review.
